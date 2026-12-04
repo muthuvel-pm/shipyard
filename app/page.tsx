@@ -26,3 +26,10 @@ export default function HomePage() {
     </main>
   );
 }
+
+// app/page.tsx
+export const metadata = {
+  title: "ShipYard: Gear for builders, runners, and explorers",
+  description:
+    "Browse sneakers, audio, wearables, and gadgets in the ShipYard catalog.",
+};
