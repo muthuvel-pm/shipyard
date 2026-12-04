@@ -1,4 +1,4 @@
-// app/products/[id]/Reviews.tsx
+// app/product/[id]/Reviews.tsx
 export default function Reviews({ productId }: { productId: string }) {
   return (
     <section className="reviews">

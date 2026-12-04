@@ -1,9 +1,13 @@
 import type { Metadata } from "next";
 import dynamic from "next/dynamic";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Suspense } from "react";
 import { getProduct, products } from "../../data/products";
+
+type ProductPageProps = {
+  params: Promise<{ id: string }>;
+};
 
 // Reviews ships in its own chunk, fetched only when it renders.
 const Reviews = dynamic(() => import("./Reviews"), {
@@ -16,12 +20,11 @@ export function generateStaticParams() {
 }
 
 // Sets the browser tab title and meta description for each product page.
-export function generateMetadata({
+export async function generateMetadata({
   params,
-}: {
-  params: { id: string };
-}): Metadata {
-  const product = getProduct(params.id);
+}: ProductPageProps): Promise<Metadata> {
+  const { id } = await params;
+  const product = getProduct(id);
   if (!product) return { title: "Product not found | ShipYard" };
 
   return {
@@ -30,8 +33,23 @@ export function generateMetadata({
   };
 }
 
-export default function ProductPage({ params }: { params: { id: string } }) {
-  const product = getProduct(params.id);
+export default function ProductPage({ params }: ProductPageProps) {
+  return (
+    <Suspense
+      fallback={
+        <main className="container">
+          <p>Loading product…</p>
+        </main>
+      }
+    >
+      <ProductDetails params={params} />
+    </Suspense>
+  );
+}
+
+async function ProductDetails({ params }: ProductPageProps) {
+  const { id } = await params;
+  const product = getProduct(id);
 
   // If the id in the URL matches no product, show the 404 page.
   if (!product) {
@@ -43,14 +61,10 @@ export default function ProductPage({ params }: { params: { id: string } }) {
       <Link href="/" className="back-link">← Back to catalog</Link>
 
       <article className="detail">
-        <div className="detail-art" style={{ background: product.accent }}>
-          <Image
-            src={product.image}
-            alt={product.name}
-            width={400}
-            height={400}
-            priority
-          />
+        <div className="detail-art" style={{ backgroundColor: product.accent }}>
+          <span className="detail-emoji" aria-hidden="true">
+            {product.emoji}
+          </span>
         </div>
         <div className="detail-body">
           <span className="card-category">{product.category}</span>
