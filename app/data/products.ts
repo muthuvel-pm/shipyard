@@ -1,6 +1,3 @@
-// app/data/products.ts
-
-// The shape of one product. Everything in the app is typed against this.
 export interface Product {
   id: string;
   name: string;
@@ -8,7 +5,7 @@ export interface Product {
   price: number;
   category: "Sneakers" | "Audio" | "Wearables" | "Gadgets";
   emoji: string;
-  accent: string; // card art background color
+  accent: string;
   description: string;
   specs: string[];
 }
@@ -38,10 +35,9 @@ export const products: Product[] = [
       "Compact earbuds with active noise cancellation and an eight-hour battery.",
     specs: ["Active noise cancel", "8h battery", "USB-C case", "IPX4 sweatproof"],
   },
-  // Add a few more of your own: aim for 6 to 8 products across the categories.
+  // Add 4 to 6 more products here (aim for 6 to 8 total).
 ];
 
-// Helper: look up one product by its id. Returns undefined if not found.
 export function getProduct(id: string): Product | undefined {
   return products.find((p) => p.id === id);
 }
