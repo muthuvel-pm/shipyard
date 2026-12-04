@@ -41,7 +41,7 @@ export const products: Product[] = [
   // Add a few more of your own: aim for 6 to 8 products across the categories.
 ];
 
-// Helper: look up one product by its id. Returns undefined if not found.
+// Helper: look up one product by its id. Returns undefined if not found.yo
 export function getProduct(id: string): Product | undefined {
   return products.find((p) => p.id === id);
 }
